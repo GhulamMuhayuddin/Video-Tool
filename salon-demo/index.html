@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luxe Hair Studio — Salon Booking Demo by Nexora Developers</title>
+<meta name="description" content="Professional salon website demo with online booking, services, prices and admin panel. Built by Nexora Developers.">
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+:root{--bg:#0d0a12;--card:#1a1426;--gold:#e8b86d;--pink:#ff6b9d;--txt:#f7f2ea;--mut:#b8aec7}
+body{background:var(--bg);color:var(--txt);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:rgba(13,10,18,.72);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff18}
+.logo{font-weight:900;letter-spacing:.5px;font-size:20px}.logo span{color:var(--gold)}
+.links{display:flex;gap:22px;color:var(--mut);font-size:14px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--pink));color:#1a0f1e;font-weight:800;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 12px 32px #ff6b9d44;transition:.25s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.hero{min-height:100svh;display:grid;place-items:center;padding:120px 5vw 70px;position:relative;perspective:1200px;background:radial-gradient(900px 500px at 85% 15%,#ff6b9d33,transparent),radial-gradient(800px 500px at 10% 85%,#e8b86d2b,transparent)}
+.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;max-width:1180px;width:100%}
+.badge{display:inline-block;padding:7px 14px;border:1px solid #e8b86d66;border-radius:999px;color:var(--gold);font-size:13px;margin-bottom:18px;animation:float 3.5s ease-in-out infinite}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-2px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:18px;line-height:1.65;margin:22px 0 30px;max-width:560px}
+.stats{display:flex;gap:28px;margin-top:36px}.stats b{font-size:24px;color:var(--gold);display:block}.stats span{color:var(--mut);font-size:13px}
+.heroCard{transform-style:preserve-3d;transition:transform .18s ease-out;border-radius:28px;overflow:hidden;box-shadow:0 40px 90px #000c;border:1px solid #ffffff22;position:relative}
+.heroCard img{width:100%;height:560px;object-fit:cover;display:block;transform:scale(1.05)}
+.floatCard{position:absolute;left:18px;bottom:18px;right:18px;background:#120d1ddd;backdrop-filter:blur(12px);padding:16px 18px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;transform:translateZ(55px)}
+@keyframes float{50%{transform:translateY(-6px)}}
+section{padding:86px 5vw;max-width:1180px;margin:auto}
+h2{font-size:clamp(30px,4.5vw,46px);letter-spacing:-1px;margin-bottom:10px}h2 span{color:var(--gold)}
+.lead{color:var(--mut);margin-bottom:36px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;perspective:1000px}
+.card{background:linear-gradient(160deg,#221936,#150f22);border:1px solid #ffffff16;border-radius:22px;overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .25s;opacity:0;translate:0 34px}
+.card.show{opacity:1;translate:0 0;transition:opacity .7s,translate .7s,transform .18s ease-out}
+.card:hover{box-shadow:0 26px 55px #000a}
+.card img{width:100%;height:170px;object-fit:cover}
+.cardBody{padding:20px}.card h3{margin-bottom:7px}.card p{color:var(--mut);font-size:14px;line-height:1.55}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.price b{color:var(--gold);font-size:20px}
+.mini{background:#ffffff14;color:#fff;padding:9px 15px;border-radius:999px;border:1px solid #ffffff22;cursor:pointer;font-weight:700}
+.bookWrap{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.panel{background:linear-gradient(160deg,#221936,#130d20);border:1px solid #ffffff18;border-radius:26px;padding:28px;box-shadow:0 30px 70px #0008}
+label{display:block;font-size:13px;color:var(--mut);margin:16px 0 7px}
+input,select{width:100%;padding:14px;border-radius:13px;border:1px solid #ffffff24;background:#0d0a16;color:#fff;font-size:15px}
+.times{display:flex;flex-wrap:wrap;gap:9px}.time{padding:10px 14px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff22;color:#fff;cursor:pointer}
+.time.sel{background:linear-gradient(135deg,var(--gold),var(--pink));color:#1a0f1e;font-weight:800}
+.success{display:none;text-align:center;padding:24px 0}.tick{width:78px;height:78px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:linear-gradient(135deg,#2ee59d,#18b978);animation:pop .55s cubic-bezier(.2,1.7,.4,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-25deg);opacity:0}}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:12px 8px;text-align:left;border-bottom:1px solid #ffffff14}th{color:var(--gold)}
+.pill{padding:4px 10px;border-radius:999px;background:#2ee59d22;color:#5ff0b5;font-size:12px;font-weight:700}
+footer{padding:44px 5vw;text-align:center;color:var(--mut);border-top:1px solid #ffffff14}
+@media(max-width:820px){.heroGrid,.bookWrap{grid-template-columns:1fr}.links{display:none}.heroCard img{height:380px}.stats{gap:18px}}
+</style></head><body>
+<nav><div class="logo">LUXE <span>HAIR STUDIO</span></div><div class="links"><a href="#services">Services</a><a href="#book">Book Online</a><a href="#admin">Admin Demo</a></div><a class="btn" href="#book">Book Now</a></nav>
+
+<header class="hero"><div class="heroGrid">
+<div><div class="badge">✂️ Online Booking Open • Walk-ins Welcome</div>
+<h1>Look sharp.<br>Book in <em>30 seconds.</em></h1>
+<p class="sub">Premium haircuts, colour, beard styling and grooming — choose your service, pick a time, get instant confirmation. No waiting, no phone calls.</p>
+<a class="btn" href="#book">Book Your Appointment →</a>
+<div class="stats"><div><b>4.9★</b><span>620+ reviews</span></div><div><b>12+</b><span>Expert stylists</span></div><div><b>7 days</b><span>Open weekly</span></div></div></div>
+<div class="heroCard" id="heroCard"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1100&q=80" alt="Premium salon interior">
+<div class="floatCard"><div><b>Next available slot</b><br><span style="color:var(--mut)">Today • 4:30 PM • Senior Stylist</span></div><b style="color:var(--gold)">● LIVE</b></div></div>
+</div></header>
+
+<section id="services"><h2>Services & <span>Prices</span></h2><p class="lead">Transparent pricing. Tap “Book” on any service and it fills your booking form automatically.</p>
+<div class="grid" id="serviceGrid"></div></section>
+
+<section id="book"><h2>Book <span>Online</span></h2><p class="lead">Live demo — fill the form and watch your booking appear in the admin panel below.</p>
+<div class="bookWrap">
+<div class="panel"><h3>📅 New Appointment</h3>
+<label>Your name</label><input id="name" placeholder="e.g. Ahmed Khan">
+<label>Phone / WhatsApp</label><input id="phone" placeholder="+92 3xx xxxxxxx">
+<label>Service</label><select id="service"></select>
+<label>Choose stylist</label><select id="stylist"><option>Any available</option><option>Senior Stylist — Ali</option><option>Colour Expert — Sara</option><option>Beard Specialist — Usman</option></select>
+<label>Date</label><input type="date" id="date">
+<label>Time</label><div class="times" id="times"></div>
+<br><button class="btn" style="width:100%" onclick="book()">Confirm Booking ✓</button>
+<div class="success" id="success"><div class="tick">✓</div><h3>Booking Confirmed!</h3><p class="lead" id="successText" style="margin:10px 0"></p><button class="mini" onclick="document.getElementById('success').style.display='none'">Book another</button></div>
+</div>
+<div class="panel"><h3>Why clients love online booking</h3><br>
+<p class="lead">✅ Instant confirmation — no waiting on calls<br><br>✅ Choose your favourite stylist<br><br>✅ Reminder before your appointment<br><br>✅ Pay at salon or online<br><br>✅ Reschedule in one tap</p>
+<img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1000&q=80" style="width:100%;height:230px;object-fit:cover;border-radius:18px" alt="Stylist at work"></div>
+</div></section>
+
+<section id="admin"><h2>Admin Panel <span>Demo</span></h2><p class="lead">This is what the salon owner sees — every online booking lands here instantly.</p>
+<div class="panel" style="overflow-x:auto"><table><thead><tr><th>Customer</th><th>Service</th><th>Stylist</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+
+<footer>Demo website built by <b style="color:var(--gold)">Nexora Developers</b> — Websites, Salon & Restaurant Systems, POS, School & Hospital Software, CRM, E-commerce.<br><br>Want this for your salon? Reply on Threads <b>@nexoradevelopersofficial</b> — pehle demo dekho, phir price ki baat karo.</footer>
+
+<script>
+const services=[
+["Signature Haircut","Wash, precision cut & styling finish",1200,"45 min","photo-1503951914875-452162b0f3f1"],
+["Beard Trim & Shape","Hot towel, razor detailing & oils",700,"30 min","photo-1621605815971-fbc98d665033"],
+["Hair Colour","Full colour / balayage by colour expert",4500,"2 hrs","photo-1562322140-8baeececf3df"],
+["Keratin Treatment","Frizz-free smooth hair, lasts months",8000,"3 hrs","photo-1522337660859-02fbefca4702"],
+["Facial & Cleanup","Deep cleanse, scrub & glow mask",2500,"60 min","photo-1570172619644-dfd03ed5d881"],
+["Bridal / Party Package","Hair, makeup & complete styling",15000,"Full day","photo-1487412947147-5cebf100ffc2"]];
+const grid=document.getElementById('serviceGrid'),sel=document.getElementById('service');
+services.forEach(([n,d,p,t,img])=>{
+ grid.innerHTML+=`<article class="card tilt"><img src="https://images.unsplash.com/${img}?auto=format&fit=crop&w=800&q=80" alt="${n}"><div class="cardBody"><h3>${n}</h3><p>${d}</p><div class="price"><b>Rs ${p.toLocaleString()}</b><span style="color:var(--mut)">${t}</span><button class="mini" onclick="pick('${n}')">Book →</button></div></div></article>`;
+ sel.innerHTML+=`<option>${n} — Rs ${p.toLocaleString()}</option>`;});
+let chosenTime='4:30 PM';
+['10:00 AM','11:30 AM','1:00 PM','2:30 PM','4:30 PM','6:00 PM','7:30 PM','9:00 PM'].forEach(t=>{
+ const b=document.createElement('button');b.className='time'+(t===chosenTime?' sel':'');b.textContent=t;
+ b.onclick=()=>{chosenTime=t;document.querySelectorAll('.time').forEach(x=>x.classList.toggle('sel',x.textContent===t))};
+ document.getElementById('times').appendChild(b);});
+const d=document.getElementById('date');d.value=new Date().toISOString().slice(0,10);d.min=d.value;
+function pick(n){sel.selectedIndex=services.findIndex(s=>s[0]===n);document.getElementById('book').scrollIntoView({behavior:'smooth'})}
+let bookings=JSON.parse(localStorage.getItem('luxeBookings')||'null')||[
+ {name:'Demo Customer',service:'Signature Haircut',stylist:'Senior Stylist — Ali',date:d.value,time:'1:00 PM'},
+ {name:'Walk-in Client',service:'Beard Trim & Shape',stylist:'Beard Specialist — Usman',date:d.value,time:'2:30 PM'}];
+function render(){document.getElementById('rows').innerHTML=bookings.map(b=>`<tr><td><b>${b.name}</b></td><td>${b.service}</td><td>${b.stylist}</td><td>${b.date}</td><td>${b.time}</td><td><span class="pill">Confirmed</span></td></tr>`).join('')}
+function book(){
+ const name=document.getElementById('name').value.trim()||'Guest Customer';
+ const service=sel.value.split(' — ')[0],stylist=document.getElementById('stylist').value;
+ bookings.unshift({name,service,stylist,date:d.value,time:chosenTime});
+ localStorage.setItem('luxeBookings',JSON.stringify(bookings));render();
+ const s=document.getElementById('success');s.style.display='block';
+ document.getElementById('successText').textContent=`${name}, your ${service} is booked for ${d.value} at ${chosenTime}. Confirmation sent — see you at Luxe Hair Studio!`;
+ s.scrollIntoView({behavior:'smooth',block:'center'});}
+render();
+/* 3D tilt + reveal (lightweight, mobile-safe) */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.12});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+function tilt(el,max){el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*max}deg) rotateX(${-y*max}deg)`});el.addEventListener('pointerleave',()=>el.style.transform='')}
+tilt(document.getElementById('heroCard'),10);
+document.querySelectorAll('.tilt').forEach(c=>tilt(c,7));
+addEventListener('scroll',()=>{const y=scrollY;document.querySelector('.heroCard img').style.transform=`scale(1.05) translateY(${y*.06}px)`},{passive:true});
+</script></body></html>
